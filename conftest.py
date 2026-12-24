@@ -1,8 +1,8 @@
 import pytest
 from selenium import webdriver
 
+from pages.base_page import BasePage
 from pages.login_page import LoginPage
-from tests.test_login import VALID_EMAIL, VALID_PASSWORD
 
 
 # это фикстура для SET-UP
@@ -11,7 +11,6 @@ from tests.test_login import VALID_EMAIL, VALID_PASSWORD
 @pytest.fixture
 def driver():
     driver = webdriver.Chrome()
-    # driver.implicitly_wait(10)
     driver.maximize_window()
     driver.get("https://demowebshop.tricentis.com/")
     yield driver  # это встроенный механизм PyTest, который передает driver в тесты
@@ -26,8 +25,8 @@ def driver():
 def authenticated_driver(driver):
     login_page = LoginPage(driver)
     login_page.open_login_page()
-    login_page.fill_in_email_field(VALID_EMAIL)
-    login_page.fill_in_password_field(VALID_PASSWORD)
+    login_page.fill_in_email_field(BasePage.VALID_EMAIL)
+    login_page.fill_in_password_field(BasePage.VALID_PASSWORD)
     login_page.click_login_button()
 
     return driver
