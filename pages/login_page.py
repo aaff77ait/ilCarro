@@ -3,6 +3,11 @@ from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
 
 from pages.base_page import BasePage
+import logging
+
+logger = logging.getLogger(__name__)
+# подключаем логирование для этой страницы
+# "__name__" - эта переменная содержит имя текущего модуля
 
 
 class LoginPage(BasePage):
@@ -18,22 +23,19 @@ class LoginPage(BasePage):
         # *** Убираем эту строку
         # *** все это есть теперь в BasePage
         # self.wait.until(expected_conditions.element_to_be_clickable(self.LINK_LOGIN)).click()
+        logger.info("LOGGING-IN: Opening Login Page")
         self.click(BasePage.LINK_LOGIN)
 
     def fill_in_email_field(self, email):
-        # field = self.wait.until(expected_conditions.visibility_of_element_located(self.INPUT_BOX_EMAIL))
-        # field.clear()
-        # field.send_keys(email)
+        logger.info("LOGGING-IN: Filling In-Email Field")
         self.fill(BasePage.LOGIN_INPUT_BOX_EMAIL, email)
 
     def fill_in_password_field(self, password):
-        # field = self.wait.until(expected_conditions.visibility_of_element_located(self.INPUT_BOX_PASSWORD))
-        # field.clear()
-        # field.send_keys(password)
+        logger.info("LOGGING-IN: Filling Password Field")
         self.fill(BasePage.LOGIN_INPUT_BOX_PASSWORD, password)
 
     def click_login_button(self):
-        # self.wait.until(expected_conditions.element_to_be_clickable(self.BTN_LOG_IN)).click()
+        logger.info("LOGGING-IN: BTN - Clicking Login Button")
         self.click(BasePage.BTN_LOG_IN)
 
     def is_logged_in(self):

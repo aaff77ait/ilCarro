@@ -1,9 +1,11 @@
+import logging
+
 from selenium.common import TimeoutException
-from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions
 
 from pages.base_page import BasePage
 
+logger = logging.getLogger(__name__)
 
 class AddToShoppingCart(BasePage):
 
@@ -15,23 +17,19 @@ class AddToShoppingCart(BasePage):
     #     self.wait = WebDriverWait(driver, 10)
 
     def click_add_to_cart_button(self):
-        # self.wait.until(expected_conditions.element_to_be_clickable(self.BTN_ADD_TO_CART_ONE)).click()
+        logger.info("PURCHASE: Clicking BTN - Add To Shopping Cart")
         self.click(BasePage.BTN_ADD_TO_CART_ONE)
 
     def fill_in_recipient_name_field(self, recipient_name):
-        # field = self.wait.until(expected_conditions.visibility_of_element_located(self.INPUT_BOX_RECIPIENT_NAME))
-        # field.clear()
-        # field.send_keys(recipient_name)
+        logger.info("PURCHASE: Filling In Recipient Name Field")
         self.fill(BasePage.INPUT_BOX_RECIPIENT_NAME, recipient_name)
 
     def fill_in_recipient_email_field(self, recipient_email):
-        # field = self.wait.until(expected_conditions.visibility_of_element_located(self.INPUT_BOX_RECIPIENT_EMAIL))
-        # field.clear()
-        # field.send_keys(recipient_email)
+        logger.info("PURCHASE: Filling In Recipient Email Field")
         self.fill(BasePage.INPUT_BOX_RECIPIENT_EMAIL, recipient_email)
 
     def click_add_to_cart_button_two(self):
-        # self.wait.until(expected_conditions.element_to_be_clickable(self.BTN_ADD_TO_CART_TWO)).click()
+        logger.info("PURCHASE: Clicking BTN - Add To Shopping Cart")
         self.click(BasePage.BTN_ADD_TO_CART_TWO)
 
     def is_item_added(self):

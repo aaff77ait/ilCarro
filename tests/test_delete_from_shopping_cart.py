@@ -12,7 +12,7 @@ def test_delete_from_shopping_cart(authenticated_driver):
     delete_from_shopping_cart_page.fill_in_recipient_name_field(BasePage.RECIPIENT_NAME)
     delete_from_shopping_cart_page.fill_in_recipient_email_field(BasePage.RECIPIENT_EMAIL)
     delete_from_shopping_cart_page.click_add_to_cart_button_two()
-    delete_from_shopping_cart_page.click_add_to_open_shopping_cart_button()
+    delete_from_shopping_cart_page.click_open_shopping_cart_button()
 
     delete_from_shopping_cart_page.click_to_select_checkbox()
     delete_from_shopping_cart_page.click_to_delete_selected_item()
