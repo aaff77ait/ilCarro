@@ -1,5 +1,7 @@
 import uuid
 
+from faker import Faker
+
 from models.user import UserRegistration
 from pages.registration_page import RegistrationPage
 
@@ -8,14 +10,17 @@ def test_registration_success_with_model(driver):
     registration_page = RegistrationPage(driver)
     random_suffix = uuid.uuid4().hex[:8]
 
-    # Здесь используем объект из "\models\user.py"
-    user = UserRegistration(
-        f"Alexander{random_suffix}",
-        f"Fokin{random_suffix}",
-        f"alexander.fokin+{random_suffix}@gmail.com",
-        "Password123!",
-        "Password123!"
+    fake = Faker()
 
+    # Здесь используем объект из "\models\user.py"
+    # Добавляем фейкер
+    user = UserRegistration(
+        # f"Alexander{random_suffix}",
+        first_name=fake.first_name(),
+        last_name=fake.last_name(),
+        email=f"alexander.fokin+{random_suffix}@gmail.com",
+        password="Password123!",
+        confirm_password="Password123!",
     )
 
     registration_page.open_registration_page()
