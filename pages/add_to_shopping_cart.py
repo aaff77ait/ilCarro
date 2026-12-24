@@ -1,10 +1,11 @@
 from selenium.common import TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions
-from selenium.webdriver.support.wait import WebDriverWait
+
+from pages.base_page import BasePage
 
 
-class AddToShoppingCart:
+class AddToShoppingCart(BasePage):
     BTN_ADD_TO_CART_ONE = (By.XPATH, "/html/body/div[4]/div[1]/div[4]/div[3]/div/div/div[3]/div[2]/div/div[2]/div[3]/div[2]/input")
     INPUT_BOX_RECIPIENT_NAME = (By.XPATH, "/html/body/div[4]/div[1]/div[4]/div[2]/div[2]/div/form/div/div[1]/div[2]/div[4]/div[1]/input")
     INPUT_BOX_RECIPIENT_EMAIL = (By.XPATH, "/html/body/div[4]/div[1]/div[4]/div[2]/div[2]/div/form/div/div[1]/div[2]/div[4]/div[2]/input")
@@ -15,25 +16,32 @@ class AddToShoppingCart:
     IN_SHOPPING_CART_BTN_UPDATE = (By.XPATH, "/html/body/div[4]/div[1]/div[4]/div/div/div[2]/div/form/div[1]/div/input[1]")
     IN_SHOPPING_CART_EMPTY_TEXT = (By.XPATH, "/html/body/div[4]/div[1]/div[4]/div/div[2]/div[2]/div")
 
-    def __init__(self, driver):
-        self.driver = driver
-        self.wait = WebDriverWait(driver, 10)
+    # *** Убираем этот конструктор, так как
+    # *** все это есть теперь в BasePage
+    # *** см видео (12 Dec 00:30:00)
+    # def __init__(self, driver):
+    #     self.driver = driver
+    #     self.wait = WebDriverWait(driver, 10)
 
     def click_add_to_cart_button(self):
-        self.wait.until(expected_conditions.element_to_be_clickable(self.BTN_ADD_TO_CART_ONE)).click()
+        # self.wait.until(expected_conditions.element_to_be_clickable(self.BTN_ADD_TO_CART_ONE)).click()
+        self.click(self.BTN_ADD_TO_CART_ONE)
 
     def fill_in_recipient_name_field(self, recipient_name):
-        field = self.wait.until(expected_conditions.visibility_of_element_located(self.INPUT_BOX_RECIPIENT_NAME))
-        field.clear()
-        field.send_keys(recipient_name)
+        # field = self.wait.until(expected_conditions.visibility_of_element_located(self.INPUT_BOX_RECIPIENT_NAME))
+        # field.clear()
+        # field.send_keys(recipient_name)
+        self.fill(self.INPUT_BOX_RECIPIENT_NAME, recipient_name)
 
     def fill_in_recipient_email_field(self, recipient_email):
-        field = self.wait.until(expected_conditions.visibility_of_element_located(self.INPUT_BOX_RECIPIENT_EMAIL))
-        field.clear()
-        field.send_keys(recipient_email)
+        # field = self.wait.until(expected_conditions.visibility_of_element_located(self.INPUT_BOX_RECIPIENT_EMAIL))
+        # field.clear()
+        # field.send_keys(recipient_email)
+        self.fill(self.INPUT_BOX_RECIPIENT_EMAIL, recipient_email)
 
     def click_add_to_cart_button_two(self):
-        self.wait.until(expected_conditions.element_to_be_clickable(self.BTN_ADD_TO_CART_TWO)).click()
+        # self.wait.until(expected_conditions.element_to_be_clickable(self.BTN_ADD_TO_CART_TWO)).click()
+        self.click(self.BTN_ADD_TO_CART_TWO)
 
     def is_item_added(self):
         def counter_is_not_zero(driver):
