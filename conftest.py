@@ -13,7 +13,7 @@ from utils.logger_config import configure_logger
 # переход на сайт
 configure_logger()
 logger = logging.getLogger(__name__)
-@pytest.fixture
+@pytest.fixture(scope="function")
 def driver():
 
     logger.info(f"Start driver")
@@ -21,6 +21,7 @@ def driver():
     driver = webdriver.Chrome()
     driver.maximize_window()
     driver.get("https://demowebshop.tricentis.com/")
+
     yield driver  # это встроенный механизм PyTest, который передает driver в тесты
 
     logger.info(f"End driver")

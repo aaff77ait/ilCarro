@@ -15,7 +15,6 @@ def test_registration_success_with_model(driver):
     # Здесь используем объект из "\models\user.py"
     # Добавляем фейкер
     user = UserRegistration(
-        # f"Alexander{random_suffix}",
         first_name=fake.first_name(),
         last_name=fake.last_name(),
         email=f"alexander.fokin+{random_suffix}@gmail.com",
