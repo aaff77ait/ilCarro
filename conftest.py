@@ -28,7 +28,7 @@ def driver():
 
     # *** PyTest отслеживает каждую из трех фаз отдельно
     # *** (и может сказать, КАК успешно прошла каждая из фаз):
-    # *** SET - UP - идет до yield
+    # *** SET-UP - идет до yield
     # *** CALL - вызов теста (см файлы test_***)
     driver = webdriver.Chrome()
     driver.maximize_window()
@@ -62,11 +62,13 @@ def pytest_runtest_makereport(item, call):
 @pytest.fixture(autouse=True)
 def save_screenshot_on_failure(request, driver):
     yield
+    # передача управления тесту
 
     setup_report = getattr(request.node, "rep_setUp", None)
     call_report = getattr(request.node, "rep_call", None)
     failed = (setup_report and setup_report.failed) or (call_report and call_report.failed)
 
+    # если тест не упал - выходить из функции (не создавать скриншот)
     if not failed:
         return
 
